@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
-   :root{
+:root{
     --paper:   #F7EFE4;
     --paper-2: #F1E4D4;
     --ink:     #2B1116;
@@ -153,7 +153,7 @@
     margin-bottom:.5rem;
     letter-spacing:.05em;
   }
-  .memory-card h3{
+    .memory-card h3{
     font-family:'Playfair Display', serif;
     font-size:1.6rem;
     margin:.5rem 0;
@@ -172,12 +172,10 @@
     color:var(--wine);
   }
   .memory-card p{
-   font-family:'Caveat', cursive;
-    font-size:1.1rem;
-    color:var(--wine);
-    margin-top:1rem;
+    font-size:1rem;
+    margin:1rem 0;
+    line-height:1.5;
   }
-  
   .memory-card .quote{
     font-family:'Caveat', cursive;
     font-size:1.2rem;
@@ -185,18 +183,18 @@
     margin:1rem 0;
   }
   .memory-card .signature{
-     font-family:'Caveat', cursive;
-    font-size:1.2rem;
-    color:var(--ink);
-    margin:1rem 0;
+    font-family:'Caveat', cursive;
+    font-size:1.1rem;
+    color:var(--wine);
+    margin-top:1rem;
   }
-  /* FLOATING PHOTOS */
+   /* FLOATING PHOTOS */
 
 .floating-photo {
     position: absolute;
 
     width: 130px;
-    height: 130px;
+    height: auto;
 
     object-fit: box-cover;
 
@@ -215,7 +213,7 @@
 /* PHOTO 1 */
 
 .photo-1 {
-    left: 8%;
+    left: 12%;
     top: 100px;
 
     transform: rotate(-15deg);
@@ -227,7 +225,7 @@
 /* PHOTO 2 */
 
 .photo-2 {
-    right: 8%;
+    right: 12%;
     top: 180px;
 
     transform: rotate(10deg);
@@ -258,6 +256,15 @@
 
     animation: floatPhoto4 6.5s ease-in-out infinite;
 }
+.photo-5 {
+    right: 12%;
+    top: 650px;
+
+    transform: rotate(-12deg);
+
+    animation: floatPhoto4 6.5s ease-in-out infinite;
+}
+
 
 
 /* HOVER */
@@ -646,7 +653,7 @@
 
     color: #7a3943;
 }
- </style>
+</style>
 
 </head>
 <body>
