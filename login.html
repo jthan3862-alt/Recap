@@ -20,11 +20,11 @@
   <script>
     const users = {
       "Dhanu": "Dhanu@2003",
-      "pav": "pav@2003",
-      "tamil": "tamil@2003"
+      "Pav": "Pav@2003",
+      "Tamil": "Tamil@2003"
     };
 
-    let attempts = 3;
+    let attempts = 5;
 
     function login() {
       const name = document.getElementById("username").value.trim();
@@ -39,7 +39,7 @@
         window.location.href = userKey.toLowerCase() + ".html";
       } else {
         attempts++;
-        if (attempts >= 3) {
+        if (attempts >= 5) {
           alert("Too many wrong attempts! Please wait before trying again.");
           document.getElementById("username").disabled = true;
           document.getElementById("password").disabled = true;

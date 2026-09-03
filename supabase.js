@@ -3,8 +3,8 @@
 // =======================
 const users = {
     "Dhanu": "Dhanu@2003",
-    "pav": "pav@2003",
-    "tamil": "tamil@2003"
+    "Pav": "Pav@2003",
+    "Tamil": "Tamil@2003"
 };
 
 // =======================
@@ -12,8 +12,8 @@ const users = {
 // =======================
 const startDates = {
     "Dhanu": "2025-03-19",
-    "pav": "2025-03-19",
-    "tamil": "2026-05-01"
+    "Pav": "2025-03-19",
+    "Tamil": "2026-05-01"
 };
 
 const user = localStorage.getItem("friendName");
