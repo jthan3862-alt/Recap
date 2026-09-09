@@ -16,16 +16,6 @@ const startDates = {
     "Tamil": "2026-05-01"
 };
 
-const user = localStorage.getItem("friendName");
-
-if (user && startDates[user]) {
-    const startDate = new Date(startDates[user]);
-    const today = new Date();
-
-    const days = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
-
-    document.getElementById("days").textContent = days;
-}
 let attempts = 0;
 
 // =======================
@@ -33,8 +23,15 @@ let attempts = 0;
 // =======================
 function login() {
 
-    let name = document.getElementById("name").value.trim();
-    let password = document.getElementById("password").value;
+    const nameBox = document.getElementById("name");
+    const passwordBox = document.getElementById("password");
+
+    if (!nameBox || !passwordBox) {
+        return;
+    }
+
+    const name = nameBox.value.trim();
+    const password = passwordBox.value;
 
     if (users[name] && users[name] === password) {
 
@@ -57,17 +54,22 @@ function login() {
 // =======================
 // Home Page
 // =======================
-window.onload = function () {
+window.addEventListener("DOMContentLoaded", function () {
 
     const user = localStorage.getItem("friendName");
 
+    // =======================
     // Welcome Text
+    // =======================
     const welcome = document.getElementById("welcome");
+
     if (user && welcome) {
-        welcome.innerHTML = "Welcome "+ + " ❤️";
+        welcome.textContent = "Welcome " + user + " ❤️";
     }
 
+    // =======================
     // Days Counter
+    // =======================
     const dayBox = document.querySelector(".num");
 
     if (user && dayBox && startDates[user]) {
@@ -76,8 +78,10 @@ window.onload = function () {
         const today = new Date();
 
         const diffTime = today - startDate;
-        const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+        const days = Math.floor(
+            diffTime / (1000 * 60 * 60 * 24)
+        );
 
         dayBox.textContent = days;
     }
-};
+});
