@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Birthday Countdown | paV</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #F7EFE4;
+      --ink: #2B1116;
+      --wine: #7A2E38;
+      --gold: #B8863B;
+      --blush: #E8B4B8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 20px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, Arial, sans-serif;
+      text-align: center;
+    }
+
+    .card {
+      width: min(100%, 560px);
+      padding: clamp(24px, 6vw, 48px);
+      border: 1px solid rgba(184, 134, 59, .45);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fffaf3, #F1E4D4);
+      box-shadow: 0 16px 42px rgba(43, 17, 22, .16);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--wine);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.6rem, 6vw, 2.5rem);
+      line-height: 1.2;
+    }
+
+    .unlock-time,
+    .preview-note {
+      line-height: 1.5;
+    }
+
+    .unlock-time {
+      margin: 12px 0 0;
+      opacity: .75;
+    }
+
+    #countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 28px 0;
+    }
+
+    .unit {
+      padding: 14px 8px;
+      border-radius: 12px;
+      background: var(--wine);
+      color: white;
+    }
+
+    .value {
+      display: block;
+      font-size: clamp(1.25rem, 6vw, 2rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      font-size: .75rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 22px;
+      background: var(--gold);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--wine);
+      outline-offset: 3px;
+    }
+
+    .preview-note {
+      margin: 14px 0 0;
+      font-size: .85rem;
+      opacity: .7;
+    }
+
+    #unlocked[hidden] {
+      display: none;
+    }
+
+    .celebration {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      background: radial-gradient(circle, rgba(247, 239, 228, .88), rgba(232, 180, 184, .65));
+      pointer-events: none;
+      animation: fade-out 3.8s ease forwards;
+    }
+
+    .celebration-message {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      color: var(--wine);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 8vw, 3.5rem);
+      line-height: 1.2;
+      text-wrap: balance;
+      animation: pop-in .7s cubic-bezier(.2, 1.5, .5, 1) both;
+    }
+
+    .particle {
+      position: absolute;
+      top: 100%;
+      left: var(--left);
+      color: var(--color);
+      font-size: var(--size);
+      opacity: 0;
+      animation: float-up var(--duration) ease-out var(--delay) forwards;
+    }
+
+    @keyframes fade-out {
+      0%, 72% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    @keyframes pop-in {
+      from { opacity: 0; transform: scale(.55) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes float-up {
+      0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.6); }
+      12% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--drift), -115vh) rotate(360deg) scale(1.15); }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+      }
+
+      #countdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 20px 0;
+      }
+
+      .unit {
+        padding: 12px 8px;
+      }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .card {
+        padding: 18px 24px;
+      }
+
+      #countdown {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin: 14px 0;
+      }
+
+      .unit {
+        padding: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .celebration {
+        animation-duration: 1s;
+      }
+
+      .celebration-message,
+      .particle {
+        animation-duration: .8s;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="locked">
+    <h1>A Birthday Surprise Is Waiting ❤️</h1>
+    <p class="unlock-time" id="unlock-time"></p>
+
+    <div id="countdown" aria-live="polite">
+      <div class="unit"><span class="value" id="days">00</span><span class="label">Days</span></div>
+      <div class="unit"><span class="value" id="hours">00</span><span class="label">Hours</span></div>
+      <div class="unit"><span class="value" id="minutes">00</span><span class="label">Minutes</span></div>
+      <div class="unit"><span class="value" id="seconds">00</span><span class="label">Seconds</span></div>
+    </div>
+
+    <button id="test-unlock" type="button" hidden>Test unlock now</button>
+    <p class="preview-note" id="preview-note" hidden>
+      Test mode only. Open this page with <code>?test=1</code> to preview the unlock.
+    </p>
+  </main>
+
+  <main class="card" id="unlocked" hidden>
+    <h1>🎉 Countdown complete!</h1>
+    <p class="preview-note">Taking you to the birthday page…</p>
+  </main>
+
+  <script>
+    const unlockDate = new Date("2026-12-07T00:00:00+05:30");
+    const unlockAt = unlockDate.getTime();
+    const displayDate = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true
+    }).format(unlockDate);
+    document.getElementById("unlock-time").textContent = "Opens on " + displayDate + " IST";
+    const fields = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds")
+    };
+
+    let countdownInterval;
+
+    function showCelebration() {
+      const overlay = document.createElement("div");
+      overlay.className = "celebration";
+      overlay.setAttribute("aria-hidden", "true");
+
+      const message = document.createElement("div");
+      message.className = "celebration-message";
+      message.textContent = "Happy Birthday, paV! ❤️";
+      overlay.appendChild(message);
+
+      const symbols = ["♥", "✦", "✨", "❤"];
+      const colors = ["#7A2E38", "#B8863B", "#E8B4B8", "#fff"];
+      const particleCount = window.innerWidth <= 600 ? 26 : 42;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement("span");
+        particle.className = "particle";
+        particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        particle.style.setProperty("--left", Math.random() * 100 + "%");
+        particle.style.setProperty("--drift", (Math.random() * 280 - 140) + "px");
+        particle.style.setProperty("--size", (1 + Math.random() * 1.6) + "rem");
+        particle.style.setProperty("--duration", (2.4 + Math.random() * 1.2) + "s");
+        particle.style.setProperty("--delay", (Math.random() * .5) + "s");
+        particle.style.setProperty("--color", colors[Math.floor(Math.random() * colors.length)]);
+        overlay.appendChild(particle);
+      }
+
+      document.body.appendChild(overlay);
+      window.setTimeout(function () {
+        overlay.remove();
+      }, 4000);
+    }
+
+    function unlock(isPreview) {
+      if (countdownInterval) {
+        window.clearInterval(countdownInterval);
+      }
+
+      if (isPreview) {
+        sessionStorage.setItem("pavPreview", "true");
+      } else {
+        localStorage.setItem("pavUnlocked", "true");
+      }
+
+      document.getElementById("locked").hidden = true;
+      document.getElementById("unlocked").hidden = false;
+      showCelebration();
+      window.setTimeout(function () {
+        window.location.replace("pav.html");
+      }, 4000);
+    }
+
+    function updateCountdown() {
+      const remaining = unlockAt - Date.now();
+      if (remaining <= 0) {
+        unlock(false);
+        return false;
+      }
+
+      const totalSeconds = Math.floor(remaining / 1000);
+      fields.days.textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, "0");
+      fields.hours.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0");
+      fields.minutes.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+      fields.seconds.textContent = String(totalSeconds % 60).padStart(2, "0");
+      return true;
+    }
+
+    const previewMode = new URLSearchParams(window.location.search).get("test") === "1";
+    const testUnlockButton = document.getElementById("test-unlock");
+    if (previewMode) {
+      testUnlockButton.hidden = false;
+      document.getElementById("preview-note").hidden = false;
+      testUnlockButton.addEventListener("click", function () {
+        unlock(true);
+      });
+    }
+
+    if (updateCountdown()) {
+      countdownInterval = window.setInterval(function () {
+        if (!updateCountdown()) {
+          window.clearInterval(countdownInterval);
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
