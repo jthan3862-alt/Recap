@@ -1,875 +1,1271 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For paV</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root{
-    --paper:   #F7EFE4;
-    --paper-2: #F1E4D4;
-    --ink:     #2B1116;
-    --wine:    #7A2E38;
-    --gold:    #B8863B;
-    --blush:   #E8B4B8;
-    --shadow:  rgba(43,17,22,0.18);
-  }
-
-  *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Inter', sans-serif;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  h1,h2,h3{ font-family:'Playfair Display', serif; margin:0; }
-  .script{ font-family:'Caveat', cursive; }
-
-  body::before{
-    content:"";
-    position:fixed; inset:0;
-    pointer-events:none;
-    z-index:2000;
-    opacity:.05;
-    background-image:radial-gradient(circle, #000 1px, transparent 1px);
-    background-size:3px 3px;
-  }
-
-  #hearts{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
-  .drift{
-    position:absolute; bottom:-40px;
-    font-size:1.1rem;
-    color:var(--blush);
-    opacity:.55;
-    animation:rise linear infinite;
-  }
-  @keyframes rise{
-    0%   { transform:translateY(0) rotate(0deg); opacity:0; }
-    10%  { opacity:.6; }
-    100% { transform:translateY(-110vh) rotate(25deg); opacity:0; }
-  }
-
-  .hero{
-    position:relative;
-    min-height:100vh;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center;
-    padding:8vh 6vw;
-    z-index:2;
-  }
-  .eyebrow{
-    font-family:'Caveat', cursive;
-    font-size:1.5rem;
-    color:var(--wine);
-    margin-bottom:.25rem;
-  }
-  .hero h1{
-    font-size:clamp(2.6rem, 7vw, 5rem);
-    font-weight:700;
-    color:var(--ink);
-    line-height:1.05;
-  }
-  .hero h1 em{ font-style:italic; color:var(--wine); }
-  .hero p.lead{
-    margin-top:1rem;
-    font-size:1.05rem;
-    color:var(--ink);
-    opacity:.75;
-  }
-
-  .counter{
-    margin-top:3rem;
-    display:flex;
-    align-items:flex-end;
-    gap:clamp(.6rem, 2.5vw, 1.6rem);
-  }
-  .counter .unit{ display:flex; flex-direction:column; align-items:center; }
-  .counter .num{
-    font-family:'Playfair Display', serif;
-    font-weight:700;
-    font-size:clamp(2.1rem, 6vw, 3.6rem);
-    color:var(--wine);
-    min-width:1.6em;
-    line-height:1;
-    font-variant-numeric: tabular-nums;
-  }
-  .counter .label{
-    margin-top:.4rem;
-    font-size:.7rem;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--ink);
-    opacity:.6;
-  }
-  .counter .heart-sep{
-    color:var(--blush);
-    font-size:1.4rem;
-    padding-bottom:1.6rem;
-  }
-
-  .scrolldown{
-    margin-top:4rem;
-    font-family:'Caveat', cursive;
-    font-size:1.2rem;
-    color:var(--gold);
-    display:flex; flex-direction:column; align-items:center; gap:.3rem;
-    animation:bob 2.4s infinite;
-  }
-  @keyframes bob{
-    0%,100%{ transform:translateY(0); }
-    50%{ transform:translateY(8px); }
-  }
-
-  /* memory cards */
-  .memory-section{
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    padding:3rem 1rem;
-    background:var(--paper-2);
-  }
-  .memory-card{
-    background:linear-gradient(135deg, var(--paper), var(--blush));
-    padding:2rem;
-    border-radius:12px;
-    box-shadow:0 6px 20px var(--shadow);
-    max-width:500px;
-    text-align:center;
-    margin:2rem 0;
-  }
-  .memory-card .date{
-    font-size:.9rem;
-    color:var(--wine);
-    margin-bottom:.5rem;
-    letter-spacing:.05em;
-  }
-    .memory-card h3{
-    font-family:'Playfair Display', serif;
-    font-size:1.6rem;
-    margin:.5rem 0;
-    color:var(--wine);
-  }
-  .memory-card p{
-   font-family:'Caveat', cursive;
-    font-size:1.1rem;
-    color:var(--wine);
-    margin-top:1rem;
-  }
-  .memory-card h2{
-    font-family:'Playfair Display', serif;
-    font-size:1.6rem;
-    margin:.5rem 0;
-    color:var(--wine);
-  }
-  .memory-card p{
-    font-size:1rem;
-    margin:1rem 0;
-    line-height:1.5;
-  }
-  .memory-card .quote{
-    font-family:'Caveat', cursive;
-    font-size:1.2rem;
-    color:var(--ink);
-    margin:1rem 0;
-  }
-  .memory-card .signature{
-    font-family:'Caveat', cursive;
-    font-size:1.1rem;
-    color:var(--wine);
-    margin-top:1rem;
-  }
-   /* FLOATING PHOTOS */
-
-.floating-photo {
-    position: absolute;
-
-    width: 130px;
-    height: auto;
-
-    object-fit: box-cover;
-
-    border: 6px solid white;
-
-    box-shadow:
-        0 10px 25px rgba(0,0,0,0.25);
-
-    z-index: 10;
-
-    transition: 0.4s;
-}
-
-
-
-/* PHOTO 1 */
-
-.photo-1 {
-    left: 12%;
-    top: 100px;
-
-    transform: rotate(-15deg);
-
-    animation: floatPhoto1 5s ease-in-out infinite;
-}
-
-
-/* PHOTO 2 */
-
-.photo-2 {
-    right: 12%;
-    top: 180px;
-
-    transform: rotate(10deg);
-
-    animation: floatPhoto2 6s ease-in-out infinite;
-}
-
-
-/* PHOTO 3 */
-
-.photo-3 {
-    left: 12%;
-    bottom: 60px;
-
-    transform: rotate(8deg);
-
-    animation: floatPhoto3 5.5s ease-in-out infinite;
-}
-
-
-/* PHOTO 4 */
-
-.photo-4 {
-    right: 12%;
-    top: 650px;
-
-    transform: rotate(-12deg);
-
-    animation: floatPhoto4 6.5s ease-in-out infinite;
-}
-.photo-5 {
-    right: 12%;
-    top: 650px;
-
-    transform: rotate(-12deg);
-
-    animation: floatPhoto4 6.5s ease-in-out infinite;
-}
-
-
-
-/* HOVER */
-
-.floating-photo:hover {
-    transform: scale(1.15) rotate(0deg);
-
-    z-index: 20;
-
-    box-shadow:
-        0 15px 35px rgba(0,0,0,0.35);
-}
-
-
-/* PHOTO ANIMATIONS */
-
-@keyframes floatPhoto1 {
-
-    0%,100% {
-        transform: translateY(0) rotate(-15deg);
-    }
-
-    50% {
-        transform: translateY(-20px) rotate(-10deg);
-    }
-
-}
-
-
-@keyframes floatPhoto2 {
-
-    0%,100% {
-        transform: translateY(0) rotate(10deg);
-    }
-
-    50% {
-        transform: translateY(20px) rotate(15deg);
-    }
-
-}
-
-
-@keyframes floatPhoto3 {
-
-    0%,100% {
-        transform: translateY(0) rotate(8deg);
-    }
-
-    50% {
-        transform: translateY(-18px) rotate(3deg);
-    }
-
-}
-
-
-@keyframes floatPhoto4 {
-
-    0%,100% {
-        transform: translateY(0) rotate(-12deg);
-    }
-
-    50% {
-        transform: translateY(18px) rotate(-7deg);
-    }
-
-}
-/* =========================================
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>For paV</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --paper: #F7EFE4;
+            --paper-2: #F1E4D4;
+            --ink: #2B1116;
+            --wine: #7A2E38;
+            --gold: #B8863B;
+            --blush: #E8B4B8;
+            --shadow: rgba(43, 17, 22, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+        }
+
+        .script {
+            font-family: 'Caveat', cursive;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2000;
+            opacity: .05;
+            background-image: radial-gradient(circle, #000 1px, transparent 1px);
+            background-size: 3px 3px;
+        }
+
+        #hearts {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .drift {
+            position: absolute;
+            bottom: -40px;
+            font-size: 1.1rem;
+            color: var(--blush);
+            opacity: .55;
+            animation: rise linear infinite;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: .6;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .birthday-countdown {
+            width: min(100%, 560px);
+            margin: 1.5rem auto 0;
+            padding: 1.25rem;
+            border: 1px solid rgba(184, 134, 59, .45);
+            border-radius: 18px;
+            background: rgba(255, 250, 243, .82);
+            box-shadow: 0 12px 32px rgba(43, 17, 22, .12);
+        }
+
+        .birthday-countdown h2 {
+            color: var(--wine);
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            line-height: 1.2;
+        }
+
+        #countdown {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: .65rem;
+            margin-top: 1rem;
+        }
+
+        #countdown .unit {
+            padding: .75rem .4rem;
+            border-radius: 12px;
+            background: var(--wine);
+            color: #fff;
+        }
+
+        #countdown .value {
+            display: block;
+            font-size: clamp(1.25rem, 5vw, 2rem);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #countdown .label {
+            font-size: .7rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .birthday-celebration {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            pointer-events: none;
+            padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+            background: radial-gradient(circle, rgba(247, 239, 228, .82), rgba(232, 180, 184, .58));
+            animation: celebration-fade 3.8s ease forwards;
+        }
+
+        .celebration-message {
+            position: relative;
+            z-index: 2;
+            width: min(100%, 28rem);
+            padding: 1rem;
+            text-align: center;
+            color: var(--wine);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.7rem, 7vw, 4rem);
+            line-height: 1.2;
+            text-wrap: balance;
+            text-shadow: 0 4px 24px rgba(122, 46, 56, .2);
+            animation: celebration-pop .7s cubic-bezier(.2, 1.5, .5, 1) both;
+        }
+
+        .celebration-particle {
+            position: absolute;
+            top: 100%;
+            left: var(--left);
+            color: var(--color);
+            font-size: var(--size);
+            opacity: 0;
+            animation: celebration-float var(--duration) ease-out var(--delay) forwards;
+        }
+
+        @keyframes celebration-fade {
+
+            0%,
+            72% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        @keyframes celebration-pop {
+            from {
+                opacity: 0;
+                transform: scale(.55) translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes celebration-float {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) rotate(0deg) scale(.6);
+            }
+
+            12% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(var(--drift), -115vh) rotate(360deg) scale(1.15);
+            }
+        }
+
+        @media(max-width:600px) {
+            .birthday-countdown {
+                padding: 1rem;
+            }
+
+            #countdown {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: .5rem;
+            }
+
+            .celebration-message {
+                padding: .75rem;
+            }
+
+            .counter {
+                margin-top: 1.75rem;
+            }
+
+            .scrolldown {
+                margin-top: 2rem;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .birthday-celebration {
+                animation-duration: 1s;
+            }
+
+            .celebration-message,
+            .celebration-particle {
+                animation-duration: .8s;
+            }
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8vh 6vw;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: var(--wine);
+            margin-bottom: .25rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 7vw, 5rem);
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.05;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--wine);
+        }
+
+        .hero p.lead {
+            margin-top: 1rem;
+            font-size: 1.05rem;
+            color: var(--ink);
+            opacity: .75;
+        }
+
+        .counter {
+            margin-top: 3rem;
+            display: flex;
+            align-items: flex-end;
+            gap: clamp(.6rem, 2.5vw, 1.6rem);
+        }
+
+        .counter .unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .counter .num {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(2.1rem, 6vw, 3.6rem);
+            color: var(--wine);
+            min-width: 1.6em;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .counter .label {
+            margin-top: .4rem;
+            font-size: .7rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--ink);
+            opacity: .6;
+        }
+
+        .counter .heart-sep {
+            color: var(--blush);
+            font-size: 1.4rem;
+            padding-bottom: 1.6rem;
+        }
+
+        .scrolldown {
+            margin-top: 4rem;
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            color: var(--gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .3rem;
+            animation: bob 2.4s infinite;
+        }
+
+        @keyframes bob {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(8px);
+            }
+        }
+
+        /* memory cards */
+        .memory-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1rem;
+            background: var(--paper-2);
+        }
+
+        .memory-card {
+            background: linear-gradient(135deg, var(--paper), var(--blush));
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px var(--shadow);
+            max-width: 500px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .memory-card .date {
+            font-size: .9rem;
+            color: var(--wine);
+            margin-bottom: .5rem;
+            letter-spacing: .05em;
+        }
+
+        .memory-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin: .5rem 0;
+            color: var(--wine);
+        }
+
+        .memory-card p {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: var(--wine);
+            margin-top: 1rem;
+        }
+
+        .memory-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin: .5rem 0;
+            color: var(--wine);
+        }
+
+        .memory-card p {
+            font-size: 1rem;
+            margin: 1rem 0;
+            line-height: 1.5;
+        }
+
+        .memory-card .quote {
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            color: var(--ink);
+            margin: 1rem 0;
+        }
+
+        .memory-card .signature {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: var(--wine);
+            margin-top: 1rem;
+        }
+
+        /* FLOATING PHOTOS */
+
+        .floating-photo {
+            position: absolute;
+
+            width: 130px;
+            height: auto;
+
+            object-fit: cover;
+
+            border: 6px solid white;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.25);
+
+            z-index: 10;
+
+            transition: 0.4s;
+        }
+
+
+
+        /* PHOTO 1 */
+
+        .photo-1 {
+            left: 12%;
+            top: 100px;
+
+            transform: rotate(-15deg);
+
+            animation: floatPhoto1 5s ease-in-out infinite;
+        }
+
+
+        /* PHOTO 2 */
+
+        .photo-2 {
+            right: 12%;
+            top: 180px;
+
+            transform: rotate(10deg);
+
+            animation: floatPhoto2 6s ease-in-out infinite;
+        }
+
+
+        /* PHOTO 3 */
+
+        .photo-3 {
+            left: 12%;
+            bottom: 60px;
+
+            transform: rotate(8deg);
+
+            animation: floatPhoto3 5.5s ease-in-out infinite;
+        }
+
+
+        /* PHOTO 4 */
+
+        .photo-4 {
+            right: 12%;
+            top: 650px;
+
+            transform: rotate(-12deg);
+
+            animation: floatPhoto4 6.5s ease-in-out infinite;
+        }
+
+        .photo-5 {
+            right: 12%;
+            top: 650px;
+
+            transform: rotate(-12deg);
+
+            animation: floatPhoto4 6.5s ease-in-out infinite;
+        }
+
+
+
+        /* HOVER */
+
+        .floating-photo:hover {
+            transform: scale(1.15) rotate(0deg);
+
+            z-index: 20;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.35);
+        }
+
+
+        /* PHOTO ANIMATIONS */
+
+        @keyframes floatPhoto1 {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-15deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(-10deg);
+            }
+
+        }
+
+
+        @keyframes floatPhoto2 {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(10deg);
+            }
+
+            50% {
+                transform: translateY(20px) rotate(15deg);
+            }
+
+        }
+
+
+        @keyframes floatPhoto3 {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(8deg);
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(3deg);
+            }
+
+        }
+
+
+        @keyframes floatPhoto4 {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-12deg);
+            }
+
+            50% {
+                transform: translateY(18px) rotate(-7deg);
+            }
+
+        }
+
+        /* =========================================
    📱 MOBILE
    ========================================= */
 
-@media (max-width: 768px) {
+        @media (max-width: 768px) {
 
-    .floating-photo {
+            .floating-photo {
 
-        width: 75px;
-        height: 75px;
+                width: 75px;
+                height: 75px;
 
-        border-width: 3px;
+                border-width: 3px;
 
-        border-radius: 10px;
+                border-radius: 10px;
 
-        box-shadow:
-            0 5px 15px rgba(0,0,0,0.25);
-    }
-
-
-    /* PHOTO 1 - LEFT SIDE */
-
-    .photo-1 {
-
-        left: 2%;
-
-        top: 110px;
-
-        transform: rotate(-12deg);
-
-        animation:
-            floatPhoto1Mobile
-            5s
-            ease-in-out
-            infinite;
-    }
+                box-shadow:
+                    0 5px 15px rgba(0, 0, 0, 0.25);
+            }
 
 
-    /* PHOTO 2 - RIGHT SIDE */
+            /* PHOTO 1 - LEFT SIDE */
 
-    .photo-2 {
+            .photo-1 {
 
-        right: 2%;
+                left: 2%;
 
-        top: 135px;
+                top: 110px;
 
-        transform: rotate(10deg);
+                transform: rotate(-12deg);
 
-        animation:
-            floatPhoto2Mobile
-            6s
-            ease-in-out
-            infinite;
-    }
+                animation:
+                    floatPhoto1Mobile 5s ease-in-out infinite;
+            }
 
 
-    /* PHOTO 3 */
+            /* PHOTO 2 - RIGHT SIDE */
 
-    .photo-3 {
+            .photo-2 {
 
-        left: 3%;
+                right: 2%;
 
-        top: 650px;
+                top: 135px;
 
-        width: 70px;
-        height: 70px;
+                transform: rotate(10deg);
 
-        transform: rotate(8deg);
-
-        animation:
-            floatPhoto3Mobile
-            5.5s
-            ease-in-out
-            infinite;
-    }
+                animation:
+                    floatPhoto2Mobile 6s ease-in-out infinite;
+            }
 
 
-    /* PHOTO 4 */
+            /* PHOTO 3 */
 
-    .photo-4 {
+            .photo-3 {
 
-        right: 3%;
+                left: 3%;
 
-        top: 750px;
+                top: 650px;
 
-        width: 70px;
-        height: 70px;
+                width: 70px;
+                height: 70px;
 
-        transform: rotate(-10deg);
+                transform: rotate(8deg);
 
-        animation:
-            floatPhoto4Mobile
-            6s
-            ease-in-out
-            infinite;
-    }
+                animation:
+                    floatPhoto3Mobile 5.5s ease-in-out infinite;
+            }
 
 
-    /* PHOTO 5 */
+            /* PHOTO 4 */
 
-    .photo-5 {
+            .photo-4 {
 
-        left: 4%;
+                right: 3%;
 
-        top: 1050px;
+                top: 750px;
 
-        width: 70px;
-        height: 70px;
+                width: 70px;
+                height: 70px;
 
-        transform: rotate(-8deg);
+                transform: rotate(-10deg);
 
-        animation:
-            floatPhoto5Mobile
-            5.5s
-            ease-in-out
-            infinite;
-    }
-
-}
+                animation:
+                    floatPhoto4Mobile 6s ease-in-out infinite;
+            }
 
 
-/* =========================================
+            /* PHOTO 5 */
+
+            .photo-5 {
+
+                left: 4%;
+
+                top: 1050px;
+
+                width: 70px;
+                height: 70px;
+
+                transform: rotate(-8deg);
+
+                animation:
+                    floatPhoto5Mobile 5.5s ease-in-out infinite;
+            }
+
+        }
+
+
+        /* =========================================
    MOBILE PHOTO ANIMATIONS
    ========================================= */
 
-@keyframes floatPhoto1Mobile {
+        @keyframes floatPhoto1Mobile {
 
-    0%,100% {
-        transform:
-            translateY(0)
-            rotate(-12deg);
-    }
+            0%,
+            100% {
+                transform:
+                    translateY(0) rotate(-12deg);
+            }
 
-    50% {
-        transform:
-            translateY(-10px)
-            rotate(-7deg);
-    }
-}
+            50% {
+                transform:
+                    translateY(-10px) rotate(-7deg);
+            }
+        }
 
 
-@keyframes floatPhoto2Mobile {
+        @keyframes floatPhoto2Mobile {
 
-    0%,100% {
-        transform:
-            translateY(0)
-            rotate(10deg);
-    }
+            0%,
+            100% {
+                transform:
+                    translateY(0) rotate(10deg);
+            }
 
-    50% {
-        transform:
-            translateY(10px)
-            rotate(15deg);
-    }
-}
+            50% {
+                transform:
+                    translateY(10px) rotate(15deg);
+            }
+        }
 
 
-@keyframes floatPhoto3Mobile {
+        @keyframes floatPhoto3Mobile {
 
-    0%,100% {
-        transform:
-            translateY(0)
-            rotate(8deg);
-    }
+            0%,
+            100% {
+                transform:
+                    translateY(0) rotate(8deg);
+            }
 
-    50% {
-        transform:
-            translateY(-10px)
-            rotate(3deg);
-    }
-}
+            50% {
+                transform:
+                    translateY(-10px) rotate(3deg);
+            }
+        }
 
 
-@keyframes floatPhoto4Mobile {
+        @keyframes floatPhoto4Mobile {
 
-    0%,100% {
-        transform:
-            translateY(0)
-            rotate(-10deg);
-    }
+            0%,
+            100% {
+                transform:
+                    translateY(0) rotate(-10deg);
+            }
 
-    50% {
-        transform:
-            translateY(10px)
-            rotate(-5deg);
-    }
-}
+            50% {
+                transform:
+                    translateY(10px) rotate(-5deg);
+            }
+        }
 
 
-@keyframes floatPhoto5Mobile {
+        @keyframes floatPhoto5Mobile {
 
-    0%,100% {
-        transform:
-            translateY(0)
-            rotate(-8deg);
-    }
+            0%,
+            100% {
+                transform:
+                    translateY(0) rotate(-8deg);
+            }
 
-    50% {
-        transform:
-            translateY(-10px)
-            rotate(-3deg);
-    }
-}
+            50% {
+                transform:
+                    translateY(-10px) rotate(-3deg);
+            }
+        }
 
-/* ================= FINAL DIARY NOTE ================= */
+        /* ================= FINAL DIARY NOTE ================= */
 
-.final-note {
-    min-height: 100vh;
+        .final-note {
+            min-height: 100vh;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
 
-    padding: 100px 20px;
+            padding: 100px 20px;
 
-    position: relative;
-}
+            position: relative;
+        }
 
 
-/* Diary Paper */
+        /* Diary Paper */
 
-.diary-paper {
-    width: 650px;
-    max-width: 90%;
+        .diary-paper {
+            width: 650px;
+            max-width: 90%;
 
-    padding: 55px 50px;
+            padding: 55px 50px;
 
-    background:
-        linear-gradient(
-            rgba(255,255,255,0.8),
-            rgba(255,255,255,0.8)
-        );
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.8),
+                    rgba(255, 255, 255, 0.8));
 
-    color: #4a2025;
+            color: #4a2025;
 
-    border-radius: 8px;
+            border-radius: 8px;
 
-    box-shadow:
-        0 15px 40px rgba(0,0,0,0.25);
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.25);
 
-    position: relative;
+            position: relative;
 
-    transform: rotate(-1deg);
-}
+            transform: rotate(-1deg);
+        }
 
 
-/* Date */
+        /* Date */
 
-.diary-date {
-    text-align: right;
+        .diary-date {
+            text-align: right;
 
-    font-size: 14px;
+            font-size: 14px;
 
-    color: #9a5962;
+            color: #9a5962;
 
-    margin-bottom: 30px;
-}
+            margin-bottom: 30px;
+        }
 
 
-/* Heading */
+        /* Heading */
 
-.diary-paper h2 {
-    text-align: center;
+        .diary-paper h2 {
+            text-align: center;
 
-    font-size: 34px;
+            font-size: 34px;
 
-    margin-bottom: 30px;
+            margin-bottom: 30px;
 
-    color: #71323b;
-}
+            color: #71323b;
+        }
 
 
-/* Paragraph */
+        /* Paragraph */
 
-.diary-paper p {
-    font-size: 17px;
+        .diary-paper p {
+            font-size: 17px;
 
-    line-height: 1.9;
+            line-height: 1.9;
 
-    margin-bottom: 22px;
+            margin-bottom: 22px;
 
-    text-align: left;
-}
+            text-align: left;
+        }
 
 
-/* Handwritten style feeling */
+        /* Handwritten style feeling */
 
-.last-message {
-    font-style: italic;
+        .last-message {
+            font-style: italic;
 
-    text-align: center !important;
+            text-align: center !important;
 
-    margin-top: 30px;
-}
+            margin-top: 30px;
+        }
 
 
-/* Line */
+        /* Line */
 
-.diary-line {
-    width: 80%;
+        .diary-line {
+            width: 80%;
 
-    height: 1px;
+            height: 1px;
 
-    margin: 30px auto;
+            margin: 30px auto;
 
-    background: #c98d96;
-}
+            background: #c98d96;
+        }
 
+        /* BIRTHDAY WISHES ADDITION */
 
-/* Signature */
+        .birthday-section {
+            min-height: 78vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 1.25rem;
+            text-align: center;
+        }
 
-.signature-final {
-    margin-top: 35px;
+        .birthday-card {
+            width: min(680px, 94%);
+            padding: 3rem;
+            border: 1px solid rgba(184, 134, 59, .55);
+            border-radius: 18px;
+            background: linear-gradient(145deg, #fffaf3, #F1E4D4);
+            box-shadow: 0 16px 42px rgba(43, 17, 22, .16);
+        }
 
-    text-align: right;
+        .birthday-kicker {
+            color: var(--gold);
+            font-family: 'Caveat', cursive;
+            font-size: 1.7rem;
+        }
 
-    font-style: italic;
+        .birthday-card h2 {
+            color: var(--wine);
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+        }
 
-    font-size: 16px;
+        .birthday-message {
+            line-height: 1.8;
+            margin: 1.2rem auto 1.6rem;
+        }
 
-    color: #7a3943;
-}
-</style>
+        .birthday-button {
+            border: none;
+            border-radius: 999px;
+            padding: 15px 25px;
+            background: var(--wine);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .birthday-surprise {
+            display: none;
+            margin-top: 25px;
+            color: var(--wine);
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+        }
+
+        .birthday-surprise.show {
+            display: block;
+        }
+
+        @media(max-width:600px) {
+            .birthday-card {
+                padding: 2rem 1.2rem;
+            }
+        }
+
+        /* Signature */
+
+        .signature-final {
+            margin-top: 35px;
+
+            text-align: right;
+
+            font-style: italic;
+
+            font-size: 16px;
+
+            color: #7a3943;
+        }
+    </style>
 
 </head>
+
 <body>
 
-<div id="hearts"></div>
+    <div id="hearts"></div>
 
-<!-- HERO -->
-<section class="hero">
-    <div class="eyebrow">For paV ❤️</div>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="eyebrow">For paV ❤️</div>
 
-    <h1 id="welcome ">Welcome peaches 🎉</h1>
+        <h1 id="welcome">Welcome peaches🎉</h1>
 
-   
-
-<div class="counter">
-    <div class="unit">
-        <div class="num" id="days">0</div>
-        <div class="label">Days</div>
-    </div>
-
-    <div class="heart-sep">♥</div>
-
-    <div class="unit">
-        <div class="num">99</div>
-        <div class="label">Memories</div>
-    </div>
-</div>
-    <a href="#memories" class="scrolldown">
-        Scroll down ↓
-    </a>
-</section>
-
-<!-- MEMORIES -->
-<section id="memories" class="memory-section">
-   <!-- Floating Photos inside memory section -->
-  <img src="PT1.jpg" class="floating-photo photo-1" alt="Memory Photo">
-  <img src="PT2.jpg" class="floating-photo photo-2" alt="Memory Photo">
-  <img src="PT3.jpg" class="floating-photo photo-3" alt="Memory Photo">
-  <img src="PT4.jpg" class="floating-photo photo-4" alt="Memory Photo">
-    
-
-    <div class="memory-card">
-        <div class="date">2025.03.19</div>
-        <h2>First interact</h2>
-        <p>
-          Enga irunthu intha story aramikurathu, Neega enna vaadaken nenachathula irutha ila antha sunsscreen la irutha.Naa ungala first time pakum pothu neega enna morachu pathiga,Aipo enaku theriyathu neega enna vaadakenu nenachurupiganu. Ana athukaiporam eipudi pesa start panomnu suthama neyabakam illa,But antha mobile shop la bulp vagunatha mutum marakave mudiyathu.
-       </p>
-        
-        <div class="signature">
-            — A person you know
+        <div class="birthday-countdown">
+            <h2 id="countdown-message" aria-live="polite">Advance Happy Birthday, paV! 🎂</h2>
+            <div id="countdown" aria-label="Time until the birthday">
+                <div class="unit"><span class="value" id="daysLeft">00</span><span class="label">Days</span></div>
+                <div class="unit"><span class="value" id="hoursLeft">00</span><span class="label">Hours</span></div>
+                <div class="unit"><span class="value" id="minutesLeft">00</span><span class="label">Minutes</span></div>
+                <div class="unit"><span class="value" id="secondsLeft">00</span><span class="label">Seconds</span></div>
+            </div>
         </div>
-    </div>
 
-    <div class="memory-card">
-        <div class="date">Unknown day 1</div>
+        <div class="counter">
+            <div class="unit">
+                <div class="num" id="days">0</div>
+                <div class="label">Days</div>
+            </div>
 
-        <p>
-        Continue vaa unga la rendu time railway station pathe,Athuvum coincidence neegalam ouruku poitu vathiga naanu athe mathiri poitu vathe ithula eipudine theriyala at a time la pathukitom.Aniku neega unga speces marathutu beku mathiri nidutu iruthiga🤣Ithula Speces ilna bus num pakka theriyathunu feel vera panitu iruthiga    
-    </p>
-        <div class="quote">
-            "Real friends create memories that never disappear."
-       
-        </div>
-    </div>
-    <div class="memory-card">
-        <div class="date">Unknown day 2</div>
-        
-        <p>
-       Ithu intha story oda second half,Hi thambi eipudi irukranu oru msg anga aramichu, athukaipro mall ponom anga poitu paithikarathanama seuthitu irutho,mall steps utkathutu gossip pesi katha aduchutu irutho.Mukiyama neega enna kolla pathiga🪦.    
-    </p>
-            <div class="signature">
-            — Unga frd oda frd uh
-        </div>
-    </div>
+            <div class="heart-sep">♥</div>
 
-      
-    </div>
+            <div class="unit">
+                <div class="num">99</div>
+                <div class="label">Memories</div>
+            </div>
         </div>
-    <div class="memory-card">
-        <div class="date">2026.05.01</div>
-         <h2>Hidden leaf</h2>
-        
-        <p>
-        Naa aipo banglour la iruthu vaathe,neega naa prozone mall ponathila nu sona ore reson kaga anga kutitu poniga,Anaiku oru hotweel kaga two or three times antha tasmac ah cross panirupo ungala la avige kudikarinu nechurupage.Athukaipro inoruthavagala meet pana ponom,Athutha Ungaloda destined lover tamillu.Aiptha paalakadu trip plan potu hidden leaf grb uh aramichom .
-    </p>
-      
-    </div>
-     </div>
-        </div>
-    <div class="memory-card">
-        <div class="date">2026.05.17</div>
-         <h2>Three idiots</h2>
-        
-        <p>
-       Sithiyama sollure naama munu perum senthu other state trip la povomnu nenachukuda pakkala. naa ena nenachena neegala vaara matiga summa plan potu cancel panituvomnu nenachu but eipudinu theriyala vathutiga, Antha day enaku rombavum puduchu iruthuchu athuvum antha train journey tha "en thriyala rombavum emotional🥹 iruthom. Nega reduperuim enoda best frd antha moment la iruthu ipa variukum."Enaku railway station munuperum bye sonathu etho last day ine yarum meet pana matom mathri  iruthuchu.Anaikutha avolothan word uh crt achu   
-    </p>
-      
-    <div class="signature">
-            —your frd       
-         </div>
-       </div> 
-       </div>
-     </div>
-        </div>
-    <div class="memory-card">
-        <div class="date">2026.06.07</div>
-         <h2>Three idiots part 2</h2>
-        
-        <p>
-          Munu peru happy street poitu fun panitu iruthom,Paatuku ada sona naama patuku adunom.Anaiku unga face la eipudiyavathu colour adikalamnu pathe mudiyama pochu😔.Mall ku poitu kannamuchilam velandom.last eipothum pola naa avolovuthn nu sone neegala engala antha chetta tea kadaiku kutitu poniga..antha day vum final la muduchuchu.
+        <a href="#memories" class="scrolldown">
+            Scroll down ↓
+        </a>
+    </section>
+    <!-- BIRTHDAY WISHES -->
+    <section class="birthday-section" id="birthday-wishes">
+
+        <div class="birthday-card">
+
+            <div class="birthday-kicker">
+                A little celebration, just for you ❤️
+            </div>
+
+            <h2>Happy Birthday, paV! 🎂</h2>
+
+            <p class="birthday-message">
+                Happy birthday paV!neega unagaluku web pandratha eipudium gues panirupiga enaku surprise pana
+                theriyathu.🥲iruthala enaku wish&surprise ipuditha pana therium.ipo varaikum enaku oru different ah
+                iruku nama pesikitathu nama aipo aipo sanda podurathu,Sanda potu ine nama pesikave mato avlovuthan
+                nenaapom but nxt day ve meet panitu, map pakka theriyama ouru suthitu irupom neraiya time unakutha map
+                pakka theriyathu seri paravailanu vitutuve povo beku potumnu🥹
             </p>
-      
-    <div class="signature">
-            —your frd       
-         </div>
-       </div>
-    
- 
-    <div calsaa="memory-page">
-    <div class="memory-card">
-        <div class="date">2026.08.02</div>
-        <h2>Friendship day</h2>
-        <p>inaikutha intha webdevelopment panna idea vaathuichu,Naa ena plan poturukena naa en bd ku munadi nit ithu ungaluku send pananumnu,But ipave two weeks achu inu eithananal agumne theriyala😢.Eipudiyavathu athukuila muduchuruve.
-        </p>
-    <div class="quote">
-            "Brand new day."
-       
-        </div>  
-                    <!-- ================= FINAL NOTE ================= -->
 
-<section class="final-note">
+            <button class="birthday-button" id="surprise-toggle" type="button" aria-controls="birthday-surprise"
+                aria-expanded="false">
+                Tap for a little surprise 🎁
+            </button>
 
-    <div class="diary-paper">
+            <div class="birthday-surprise" id="birthday-surprise">
 
-        <div class="diary-date">
-            August 2026
+                No matter how busy life gets,
+                I hope we keep making silly memories
+                and laughing about them for years to come.
+
+                Have the happiest birthday! ❤️
+
+            </div>
+
         </div>
 
-        <h2>
-          Final Note
-        </h2>
+    </section>
 
-        <p>
-        Hlooo,Ithu enoda diary ungaloda share panika apro oru thank's solla crt panne,neegalam ithu varaiukum enaku fvt things, toy, gift's and good memories eilam thanthurukiga but naa avoloku return ethuvum thanthathu ila.
-            Ungala mathirina kavitha eluthiyo ila drawing panniyo solla theriyathu atha etho enaku theruchatha vaachu itha crt panne   
+    <!-- MEMORIES -->
+    <section id="memories" class="memory-section">
+        <img src="PT1.jpg" class="floating-photo photo-1" alt="Memory photo 1">
+        <img src="PT2.jpg" class="floating-photo photo-2" alt="Memory photo 2">
+        <img src="PT3.jpg" class="floating-photo photo-3" alt="Memory photo 3">
+        <img src="PT4.jpg" class="floating-photo photo-4" alt="Memory photo 4">
 
-        </p>
-        <p>Naa avoluku yarukitaium pesamate naa oru ambivert mathiri irupe,But unga kitalam eipudi pasunene theriyala oru mathiriya differnt ah iruku.
-        
-        </p>
+        <div class="memory-card">
+            <div class="date">2025.03.19</div>
+            <h2>First interact</h2>
             <p>
-         Naama enna ennamo loosuthanama paniruko,Maturity meaning eh theriyathu, oru plan pota theriyathu,aduithu enna pana poromnu thriyathu mukiyama map pakka thriyathu,ennane theriyama fllow la poitu irupom.Jolly ya siruchu pesi happy iruthom...But 
-        </p>
+                Enga irunthu intha story aramikurathu, Neega enna vaadaken nenachathula irutha ila antha sunsscreen la
+                irutha.Naa ungala first time pakum pothu neega enna morachu pathiga,Aipo enaku theriyathu neega enna
+                vaadakenu nenachurupiganu. Ana athukaiporam eipudi pesa start panomnu suthama neyabakam illa,But antha
+                mobile shop la bulp vagunatha mutum marakave mudiyathu.
+            </p>
+            <div class="signature">— A person you know</div>
+        </div>
+
+        <div class="memory-card">
+            <div class="date">Unknown day 1</div>
             <p>
-        Naa ungala neraiya time expect panni iruke,Naa oru plan potu atha panuvom solli torture paniruke.Neega silla neram enkita en pesuiganu kuda feel panirukalam.Enaku ipa theriuthu en naa frds gang iruka mudiyathunu,Naa ethukum set aga mate pola theriyala... eilathukum sorry.      
-         </p>
-   
-        <p>
-          Ahh..ithukaiparam naam eipo pathupomanu thriyala and last oru 👇
-        </p>
-        <section class="final-thankyou">
+                Continue vaa unga la rendu time railway station pathe,Athuvum coincidence neegalam ouruku poitu vathiga
+                naanu athe mathiri poitu vathe ithula eipudine theriyala at a time la pathukitom.Aniku neega unga speces
+                marathutu beku mathiri nidutu iruthiga🤣Ithula Speces ilna bus num pakka theriyathunu feel vera panitu
+                iruthiga
+            </p>
+            <div class="quote">"Real friends create memories that never disappear."</div>
+        </div>
 
-    <div class="thankyou-card">
+        <div class="memory-card">
+            <div class="date">Unknown day 2</div>
+            <p>
+                Ithu intha story oda second half,Hi thambi eipudi irukranu oru msg anga aramichu, athukaipro mall ponom
+                anga poitu paithikarathanama seuthitu irutho,mall steps utkathutu gossip pesi katha aduchutu
+                irutho.Mukiyama neega enna kolla pathiga🪦.
+            </p>
+            <div class="signature">— Unga frd oda frd uh</div>
+        </div>
 
-        <div class="thankyou-heart">
+        <div class="memory-card">
+            <div class="date">2026.05.01</div>
+            <h2>Hidden leaf</h2>
+            <p>
+                Naa aipo banglour la iruthu vaathe,neega naa prozone mall ponathila nu sona ore reson kaga anga kutitu
+                poniga,Anaiku oru hotweel kaga two or three times antha tasmac ah cross panirupo ungala la avige
+                kudikarinu nechurupage.Athukaipro inoruthavagala meet pana ponom,Athutha Ungaloda destined lover
+                tamillu.Aiptha paalakadu trip plan potu hidden leaf grb uh aramichom .
+            </p>
+        </div>
+
+        <div class="memory-card">
+            <div class="date">2026.05.17</div>
+            <h2>Three idiots</h2>
+            <p>
+                Sithiyama sollure naama munu perum senthu other state trip la povomnu nenachukuda pakkala. naa ena
+                nenachena neegala vaara matiga summa plan potu cancel panituvomnu nenachu but eipudinu theriyala
+                vathutiga, Antha day enaku rombavum puduchu iruthuchu athuvum antha train journey tha "en thriyala
+                rombavum emotional🥹 iruthom. Nega reduperuim enoda best frd antha moment la iruthu ipa variukum."Enaku
+                railway station munuperum bye sonathu etho last day ine yarum meet pana matom mathri iruthuchu.Anaikutha
+                avolothan word uh crt achu
+            </p>
+            <div class="signature">—your frd</div>
+        </div>
+
+        <div class="memory-card">
+            <div class="date">2026.06.07</div>
+            <h2>Three idiots part 2</h2>
+            <p>
+                Munu peru happy street poitu fun panitu iruthom,Paatuku ada sona naama patuku adunom.Anaiku unga face la
+                eipudiyavathu colour adikalamnu pathe mudiyama pochu😔.Mall ku poitu kannamuchilam velandom.last
+                eipothum pola naa avolovuthn nu sone neegala engala antha chetta tea kadaiku kutitu poniga..antha day
+                vum final la muduchuchu.
+            </p>
+            <div class="signature">—your frd</div>
+        </div>
+
+        <div class="memory-card">
+            <div class="date">2026.08.02</div>
+            <h2>Friendship day</h2>
+            <p>
+                inaikutha intha webdevelopment panna idea vaathuichu,Naa ena plan poturukena naa en bd ku munadi nit
+                ithu ungaluku send pananumnu,But ipave two weeks achu inu eithananal agumne theriyala😢.Eipudiyavathu
+                athukuila muduchuruve.
+            </p>
+            <div class="quote">"Brand new day."</div>
+        </div>
+    </section>
+
+    <!-- FINAL NOTE -->
+    <section class="final-note">
+        <div class="diary-paper">
+
+            <div class="diary-date">
+                August 2026
+            </div>
+
+            <h2>
+                Final Note
+            </h2>
+
+            <p>
+                Hlooo,Ithu enoda diary ungaloda share panika apro oru thank's solla crt panne,neegalam ithu varaiukum
+                enaku fvt things, toy, gift's and good memories eilam thanthurukiga but naa avoloku return ethuvum
+                thanthathu ila.
+                Ungala mathirina kavitha eluthiyo ila drawing panniyo solla theriyathu atha etho enaku theruchatha
+                vaachu itha crt panne
+
+            </p>
+            <p>Naa avoluku yarukitaium pesamate naa oru ambivert mathiri irupe,But unga kitalam eipudi pasunene
+                theriyala oru mathiriya differnt ah iruku.
+
+            </p>
+            <p>
+                Naama enna ennamo loosuthanama paniruko,Maturity meaning eh theriyathu, oru plan pota theriyathu,aduithu
+                enna pana poromnu thriyathu mukiyama map pakka thriyathu,ennane theriyama fllow la poitu irupom.Jolly ya
+                siruchu pesi happy iruthom...But
+            </p>
+            <p>
+                Naa ungala neraiya time expect panni iruke,Naa oru plan potu atha panuvom solli torture paniruke.Neega
+                silla neram enkita en pesuiganu kuda feel panirukalam.Enaku ipa theriuthu en naa frds gang iruka
+                mudiyathunu,Naa ethukum set aga mate pola theriyala... eilathukum sorry.
+            </p>
+
+            <p>
+                Ahh..ithukaiparam naam eipo pathupomanu thriyala and last oru 👇
+            </p>
+            <section class="final-thankyou">
+
+                <div class="thankyou-card">
+
+                    <div class="thankyou-heart">
+
+                    </div>
+
+                    <h2>Thank You</h2>
+
+
+
+                    <div class="final-signature">
+                        — Stalker
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="diary-line"></div>
+
+            <p class="last-message">
+                Whatever happens in the future,
+                I hope our friendship always remains
+                a beautiful chapter of our story. ❤️
+            </p>
+
+            <div class="signature-final">
+                — From someone who will always remember these days
+            </div>
 
         </div>
 
-        <h2>Thank You</h2>
-
-       
-
-        <div class="final-signature">
-            — Stalker 
-        </div>
-
-    </div>
-
-</section>
-
-        <div class="diary-line"></div>
-
-        <p class="last-message">
-            Whatever happens in the future,
-            I hope our friendship always remains
-            a beautiful chapter of our story. ❤️
-        </p>
-
-        <div class="signature-final">
-            — From someone who will always remember these days
-        </div>
-
-    </div>
-
-</section>
+    </section>
 
 
+    <script>
+        const birthdayDate = new Date("2026-12-07T00:00:00+05:30").getTime();
+        const countdownBox = document.getElementById("countdown");
+        const countdownMessage = document.getElementById("countdown-message");
+        const countdownFields = {
+            days: document.getElementById("daysLeft"),
+            hours: document.getElementById("hoursLeft"),
+            minutes: document.getElementById("minutesLeft"),
+            seconds: document.getElementById("secondsLeft")
+        };
 
-</script>
+        function showBirthdayCelebration() {
+            if (document.getElementById("birthday-celebration")) {
+                return;
+            }
+
+            const celebration = document.createElement("div");
+            celebration.id = "birthday-celebration";
+            celebration.className = "birthday-celebration";
+            celebration.setAttribute("aria-hidden", "true");
+
+            const message = document.createElement("div");
+            message.className = "celebration-message";
+            message.textContent = "Happy Birthday, paV! ❤️";
+            celebration.appendChild(message);
+
+            const symbols = ["♥", "✦", "✨", "❤"];
+            const colors = ["#7A2E38", "#B8863B", "#E8B4B8", "#fff"];
+            const particleCount = window.innerWidth <= 600 ? 26 : 42;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement("span");
+                particle.className = "celebration-particle";
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.style.setProperty("--left", Math.random() * 100 + "%");
+                particle.style.setProperty("--drift", (Math.random() * 280 - 140) + "px");
+                particle.style.setProperty("--size", (1 + Math.random() * 1.6) + "rem");
+                particle.style.setProperty("--duration", (2.4 + Math.random() * 1.2) + "s");
+                particle.style.setProperty("--delay", (Math.random() * .5) + "s");
+                particle.style.setProperty("--color", colors[Math.floor(Math.random() * colors.length)]);
+                celebration.appendChild(particle);
+            }
+
+            document.body.appendChild(celebration);
+            window.setTimeout(function () {
+                celebration.remove();
+            }, 4000);
+        }
+
+        function updateBirthdayCountdown() {
+            const remaining = birthdayDate - Date.now();
+            if (remaining <= 0) {
+                countdownBox.hidden = true;
+                countdownMessage.textContent = "Happy Birthday, paV! 🎂";
+                showBirthdayCelebration();
+                return false;
+            }
+
+            const totalSeconds = Math.floor(remaining / 1000);
+            countdownFields.days.textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, "0");
+            countdownFields.hours.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0");
+            countdownFields.minutes.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+            countdownFields.seconds.textContent = String(totalSeconds % 60).padStart(2, "0");
+            return true;
+        }
+
+        if (updateBirthdayCountdown()) {
+            const countdownInterval = window.setInterval(function () {
+                if (!updateBirthdayCountdown()) {
+                    window.clearInterval(countdownInterval);
+                }
+            }, 1000);
+        }
+
+        const startDate = new Date("2025-03-19");
+        const elapsedDays = Math.floor((Date.now() - startDate.getTime()) / 86400000);
+        document.getElementById("days").textContent = String(elapsedDays);
+
+        const user = localStorage.getItem("loggedUser");
+        if (user) {
+            document.getElementById("welcome").textContent = "Welcome " + user + " ❤️";
+        }
+
+        const surpriseToggle = document.getElementById("surprise-toggle");
+        const birthdaySurprise = document.getElementById("birthday-surprise");
+        surpriseToggle.addEventListener("click", function () {
+            const isShown = birthdaySurprise.classList.toggle("show");
+            surpriseToggle.setAttribute("aria-expanded", String(isShown));
+        });
+
+    </script>
 </body>
-</html>
-<script>
-const startDate = new Date("2025-03-19");
-const today = new Date();
 
-const diffTime = today - startDate;
-const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
-document.getElementById("days").textContent = days;
-
-const user = localStorage.getItem("loggedUser");
-
-if (user) {
-    document.getElementById("welcome").innerHTML = "Welcome " + + " ❤️";
-}
-</script>
-
-</body>
 </html>
